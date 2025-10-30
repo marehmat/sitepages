@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M365 Copilot Readiness & Implementation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        
+        .flowchart-step {
+            position: relative;
+            padding: 1rem;
+            background-color: white;
+            border: 2px solid #00A6ED;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+        .flowchart-step.critical {
+            border-color: #FF3C38;
+            background-color: #fff8f8;
+        }
+        .flowchart-step:not(:last-child)::after {
+            content: '▼';
+            font-size: 1.5rem;
+            color: #FF3C38;
+            position: absolute;
+            bottom: -2.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 1rem 0;
+            margin-top: 1rem;
+        }
+        .timeline-item {
+            position: relative;
+            flex-basis: 100%;
+            padding-left: 2.5rem;
+            padding-bottom: 2rem;
+        }
+        @media (min-width: 1024px) {
+            .timeline-item {
+                flex-basis: 18%;
+                padding-left: 0.5rem;
+            }
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0.5rem;
+            bottom: -0.5rem;
+            width: 4px;
+            background: #00A6ED;
+        }
+        @media (min-width: 1024px) {
+            .timeline-item::before {
+                top: 0.5rem;
+                left: 0.5rem;
+                right: -1rem;
+                bottom: auto;
+                width: auto;
+                height: 4px;
+            }
+            .timeline-item:last-child::before {
+                width: 0;
+            }
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.3rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid #00A6ED;
+            z-index: 10;
+        }
+        @media (min-width: 1024px) {
+            .timeline-item::after {
+                left: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-6 md:px-8 md:py-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">M365 Copilot Readiness & Implementation</h1>
+            <p class="mt-2 text-lg text-gray-700">A visual guide to a holistic, secure, and phased adoption.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section class="mb-12 bg-white rounded-lg shadow-lg p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">The Project at a Glance</h2>
+            <p class="text-gray-700 leading-relaxed mb-6">
+                A successful M365 Copilot implementation is 10% technology activation and 90% data governance, security, and change management. This plan is designed for a three-person team (Security, Infrastructure, AI) to navigate this process, emphasizing parallel workstreams to deliver value while ensuring security.
+            </p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3 class="font-semibold text-lg text-gray-900">Phase 1</h3>
+                    <p class="text-sm text-gray-600">Weeks 1-4</p>
+                    <p class="text-gray-700">Discovery & Planning</p>
+                </div>
+                <div class="timeline-item">
+                    <h3 class="font-semibold text-lg text-gray-900">Phase 2</h3>
+                    <p class="text-sm text-gray-600">Weeks 5-14</p>
+                    <p class="text-gray-700">Readiness & Governance</p>
+                </div>
+                <div class="timeline-item">
+                    <h3 class="font-semibold text-lg text-gray-900">Phase 3</h3>
+                    <p class="text-sm text-gray-600">Weeks 15-20</p>
+                    <p class="text-gray-700">Pilot Rollout & Education</p>
+                </div>
+                <div class="timeline-item">
+                    <h3 class="font-semibold text-lg text-gray-900">Phase 4</h3>
+                    <p class="text-sm text-gray-600">Weeks 21-30</p>
+                    <p class="text-gray-700">Phased Production Rollout</p>
+                </div>
+                <div class="timeline-item">
+                    <h3 class="font-semibold text-lg text-gray-900">Phase 5</h3>
+                    <p class="text-sm text-gray-600">Ongoing</p>
+                    <p class="text-gray-700">Continuous Improvement</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <section class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Team Workload Distribution by Phase</h2>
+                <p class="text-gray-700 mb-6">This plan utilizes a part-time team. The chart below illustrates the relative effort and peak focus for each role across the project's phases. Notice how the Security Engineer's workload peaks during the critical Phase 2, while the AI Engineer's focus shifts to training and adoption in later phases.</p>
+                <div class="chart-container">
+                    <canvas id="teamWorkloadChart"></canvas>
+                </div>
+            </section>
+
+            <section class="lg:col-span-1 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">The Expert Team</h2>
+                <p class="text-gray-700 mb-6">This project is driven by three key roles, each with distinct responsibilities.</p>
+                <div class="space-y-4">
+                    <div class="p-4 rounded-lg border border-blue-200 bg-blue-50">
+                        <h3 class="font-semibold text-lg text-blue-800">Security Engineer</h3>
+                        <p class="text-blue-700">Leads governance, IAM, and data classification. Manages the critical path.</p>
+                    </div>
+                    <div class="p-4 rounded-lg border border-yellow-300 bg-yellow-50">
+                        <h3 class="font-semibold text-lg text-yellow-800">Infrastructure Engineer</h3>
+                        <p class="text-yellow-700">Handles data scans, licensing, technical pre-reqs, and fileshare migration.</p>
+                    </div>
+                    <div class="p-4 rounded-lg border border-green-200 bg-green-50">
+                        <h3 class="font-semibold text-lg text-green-800">AI Engineer</h3>
+                        <p class="text-green-700">Defines metrics, leads training & adoption, and manages the pilot group.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="mb-12 bg-white rounded-lg shadow-lg p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4 text-center">The Critical Path: Security & Governance First</h2>
+            <p class="text-gray-700 leading-relaxed mb-8 max-w-3xl mx-auto text-center">
+                You cannot launch Copilot until your data is secure. Any delay in this sequence delays the entire project. This path is the "must-have" and the project's main bottleneck, driven by the Security Engineer.
+            </p>
+            <div class="max-w-md mx-auto">
+                <div class="flowchart-step critical">
+                    <span class="font-semibold text-red-700">START:</span> Project Kick-off & Governance Discussions
+                </div>
+                <div class="flowchart-step critical">
+                    <span class="font-semibold text-red-700">STEP 2:</span> Run Unstructured Data Scans
+                </div>
+                <div class="flowchart-step critical">
+                    <span class="font-semibold text-red-700">STEP 3:</span> Review & Harden IAM (MFA, Conditional Access)
+                </div>
+                <div class="flowchart-step critical">
+                    <span class="font-semibold text-red-700">STEP 4:</span> Define & Configure Purview Data Classification
+                </div>
+                <div class="flowchart-step critical">
+                    <span class="font-semibold text-red-700">STEP 5:</span> Implement Sensitivity Labels
+                </div>
+                <div class="flowchart-step critical">
+                    <span class="font-semibold text-red-700">STEP 6:</span> Configure Zero-Click Attack Prevention
+                </div>
+                <div class="flowchart-step critical">
+                    <span class="font-semibold text-red-700">STEP 7:</span> Procure & Assign Pilot Licenses
+                </div>
+                <div class="flowchart-step critical">
+                    <span class="font-semibold text-red-700">STEP 8:</span> Train Pilot Group
+                </div>
+                <div class="flowchart-step critical">
+                    <span class="font-semibold text-red-700">GO-LIVE:</span> Pilot Launch
+                </div>
+            </div>
+        </section>
+
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Phase-by-Phase Breakdown</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            
+            <section class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Phase 2: Readiness Focus (Weeks 5-14)</h3>
+                <p class="text-gray-700 mb-6">This is the most intensive phase, dominated by the critical security and governance work. Crucially, the "Fileshare Migration" is a "good-to-have" task that runs in parallel, allowing the team to show progress without delaying the critical path.</p>
+                <div class="chart-container" style="height: 300px; max-height: 350px;">
+                    <canvas id="phase2FocusChart"></canvas>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Phase 4: Phased Rollout (Weeks 21-30)</h3>
+                <p class="text-gray-700 mb-6">A broad rollout is never done at once. After a successful pilot, we expand in managed waves. This allows the team to support users, gather feedback, and manage change effectively. This chart shows the percentage of total users added in each wave.</p>
+                <div class="chart-container" style="height: 300px; max-height: 350px;">
+                    <canvas id="rolloutChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Key Tasks by Phase</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-blue-500">
+                    <h3 class="text-xl font-semibold mb-3">Phase 1: Discovery</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Project Kick-off & Stakeholder Alignment</li>
+                        <li>Define Pilot Groups & Success Metrics</li>
+                        <li>Initial Governance Policy Discussions</li>
+                        <li>Check M365 Technical Pre-reqs</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-red-500">
+                    <h3 class="text-xl font-semibold mb-3">Phase 2: Readiness</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Run Unstructured Data Scans (SPO, OD)</li>
+                        <li>Review & Harden IAM (MFA, C.A.)</li>
+                        <li>Define & Configure Purview Labels</li>
+                        <li><span class="font-semibold">[Parallel]</span> Plan & Execute Fileshare Migration (Phase 1)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-yellow-500">
+                    <h3 class="text-xl font-semibold mb-3">Phase 3: Pilot Rollout</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Develop AI Education Materials</li>
+                        <li>Configure Zero-Click Attack Prevention</li>
+                        <li>Procure & Assign Pilot Licenses</li>
+                        <li>Train Pilot Group & Go-Live</li>
+                        <li>Establish AI Monitoring (Usage & Security)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-green-500">
+                    <h3 class="text-xl font-semibold mb-3">Phase 4: Phased Rollout</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Incorporate Pilot Feedback into Training</li>
+                        <li>Rollout Wave 1 (e.g., 25% Users)</li>
+                        <li>Support & Monitor Wave 1</li>
+                        <li>Rollout Wave 2 (e.g., 50% Users)</li>
+                        <li>Support & Monitor Wave 2</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-purple-500">
+                    <h3 class="text-xl font-semibold mb-3">Phase 5: Improvement</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Ongoing AI Education (New Features)</li>
+                        <li>Monitor AI Security & Governance</li>
+                        <li>Continuous Fileshare Migration</li>
+                        <li>Review New Copilot Features & Use Cases</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-800 text-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-3">Key Questions to Validate</h3>
+                    <p class="text-gray-300 mb-4">This timeline is a strong plan. To validate it, we must answer these questions:</p>
+                    <ul class="list-decimal list-inside space-y-2 text-gray-200">
+                        <li>Who is the Executive Sponsor?</li>
+                        <li>What is our current M365 & Purview licensing?</li>
+                        <li>What is the total scope (TB) of the fileshare migration?</li>
+                        <li>Which teams are the best candidates for the pilot?</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 bg-gray-200 text-gray-600 text-sm">
+        <p>This infographic was generated based on the M365 Copilot Implementation Plan. All visualizations rendered using HTML, Tailwind, and Chart.js (Canvas). No SVG or Mermaid JS elements were used.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const palette = {
+                blue: '#00A6ED',
+                yellow: '#FFC900',
+                red: '#FF3C38',
+                green: '#66C638',
+                orange: '#FF8021'
+            };
+
+            function wrapLabels(label, max = 16) {
+                if (label.length <= max) return label;
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + word).length > max) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                }
+                lines.push(currentLine.trim());
+                return lines.filter(l => l.length > 0);
+            }
+
+            const tooltipConfig = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            };
+
+            const teamWorkloadCtx = document.getElementById('teamWorkloadChart');
+            if (teamWorkloadCtx) {
+                new Chart(teamWorkloadCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            'Phase 1: Discovery', 
+                            'Phase 2: Readiness', 
+                            'Phase 3: Pilot', 
+                            'Phase 4: Rollout', 
+                            'Phase 5: Improve'
+                        ].map(l => wrapLabels(l)),
+                        datasets: [
+                            {
+                                label: 'Security Engineer',
+                                data: [2, 5, 3, 2, 4],
+                                backgroundColor: palette.red,
+                            },
+                            {
+                                label: 'Infrastructure Engineer',
+                                data: [1, 4, 2, 5, 4],
+                                backgroundColor: palette.yellow,
+                            },
+                            {
+                                label: 'AI Engineer',
+                                data: [3, 1, 5, 3, 5],
+                                backgroundColor: palette.blue,
+                            }
+                        ]
+                    },
+                    options: {
+                        ...tooltipConfig,
+                        maintainAspectRatio: false,
+                        responsive: true,
+                        scales: {
+                            x: { stacked: true },
+                            y: { 
+                                stacked: true, 
+                                title: { display: true, text: 'Relative Effort' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const phase2FocusCtx = document.getElementById('phase2FocusChart');
+            if (phase2FocusCtx) {
+                new Chart(phase2FocusCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Security & Governance', 'IAM Hardening', 'Data Scans', 'Fileshare Migration (Parallel)'].map(l => wrapLabels(l)),
+                        datasets: [{
+                            label: 'Effort Focus',
+                            data: [40, 20, 20, 20],
+                            backgroundColor: [palette.red, palette.orange, palette.yellow, palette.green],
+                        }]
+                    },
+                    options: {
+                        ...tooltipConfig,
+                        maintainAspectRatio: false,
+                        responsive: true
+                    }
+                });
+            }
+
+            const rolloutCtx = document.getElementById('rolloutChart');
+            if (rolloutCtx) {
+                new Chart(rolloutCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Pilot Group', 'Rollout Wave 1', 'Rollout Wave 2', 'Future Waves'].map(l => wrapLabels(l)),
+                        datasets: [{
+                            label: '% of Users',
+                            data: [5, 25, 50, 20],
+                            backgroundColor: [palette.blue, palette.green, palette.green, palette.yellow],
+                        }]
+                    },
+                    options: {
+                        ...tooltipConfig,
+                        maintainAspectRatio: false,
+                        responsive: true,
+                        plugins: {
+                            ...tooltipConfig.plugins,
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                title: { display: true, text: '% of Users' }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
